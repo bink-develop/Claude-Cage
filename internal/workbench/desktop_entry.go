@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"errors"
 	"net/http"
 	"os"
@@ -69,7 +70,7 @@ func DesktopEntry(fullConfig string, opts DesktopOptions) (DesktopResult, error)
 		if err := host.EnsurePrivateDir(profile); err != nil {
 			return err
 		}
-		exe, err := os.Executable()
+		exe, err := exepath.Executable()
 		if err != nil {
 			return err
 		}

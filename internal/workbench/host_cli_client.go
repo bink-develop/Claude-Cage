@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"context"
 	"encoding/json"
 	"errors"
@@ -90,7 +91,7 @@ func runCLILifecycle(ctx context.Context, c *controllerClient, action string) er
 }
 
 func launchHostCLIDesktop(config string) error {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

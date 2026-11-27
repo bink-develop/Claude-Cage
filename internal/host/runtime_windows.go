@@ -1,6 +1,7 @@
 package host
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"errors"
 	"fmt"
 	"os"
@@ -42,7 +43,7 @@ func ConfigureWindowsRuntime() error {
 	if err := os.Setenv("PATHEXT", normalizePathExt(os.Getenv("PATHEXT"))); err != nil {
 		return err
 	}
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

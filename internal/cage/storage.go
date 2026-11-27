@@ -1,6 +1,7 @@
 package cage
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"bytes"
 	"context"
 	"crypto/rand"
@@ -134,7 +135,7 @@ func StoragePathsOverlap(a, b string) bool {
 
 // Resolve the application folder, including macOS bundles and Windows resources.
 func runningApplicationDir() (string, error) {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return "", err
 	}

@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"context"
 	"errors"
 	"fmt"
@@ -21,7 +22,7 @@ import (
 // refs are the locations no share may reach (see mounts.Refs).
 func (e *app) refs() []mounts.Ref {
 	self := ""
-	if exe, err := os.Executable(); err == nil {
+	if exe, err := exepath.Executable(); err == nil {
 		if p, err := paths.Resolve(exe); err == nil {
 			self = paths.Host(filepath.Dir(p))
 		}

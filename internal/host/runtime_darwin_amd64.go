@@ -1,6 +1,7 @@
 package host
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"al.essio.dev/pkg/shellescape"
 	"os"
 	"path/filepath"
@@ -9,7 +10,7 @@ import (
 // ConfigureWindowsRuntime retains the existing cross-platform entry point.
 // On Intel Macs it scopes the bundled QEMU runtime to this Cage process.
 func ConfigureWindowsRuntime() error {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

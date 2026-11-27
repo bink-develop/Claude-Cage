@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"bytes"
 	"context"
 	"errors"
@@ -67,7 +68,7 @@ func (e *app) doctorCmd(ctx context.Context, args []string) int {
 	w := e.io.Stdout
 	fmt.Fprintln(w, "agent-vm doctor")
 	d.section("agent-vm")
-	exe, _ := os.Executable()
+	exe, _ := exepath.Executable()
 	d.line("info", fmt.Sprintf("version %s, from %s", version.Version, exe))
 
 	d.section("Host")

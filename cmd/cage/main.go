@@ -1,6 +1,7 @@
 package main
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"context"
 	"encoding/json"
 	"errors"
@@ -842,7 +843,7 @@ func relay(configPath, kind string) int {
 	var cmd *exec.Cmd
 	source := "controller"
 	if kind == "controller" {
-		exe, err := os.Executable()
+		exe, err := exepath.Executable()
 		if err != nil {
 			return fail(err)
 		}

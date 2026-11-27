@@ -1,6 +1,7 @@
 package version
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"crypto/sha256"
 	"fmt"
 	"io"
@@ -11,7 +12,7 @@ import (
 // ExecutableIdentity is fixed when first read. A running service must not adopt
 // the identity of a replacement subsequently installed at the same path.
 var ExecutableIdentity = sync.OnceValues(func() (string, error) {
-	path, err := os.Executable()
+	path, err := exepath.Executable()
 	if err != nil {
 		return "", err
 	}

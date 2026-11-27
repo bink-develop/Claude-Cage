@@ -1,6 +1,7 @@
 package managedproxy
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"bytes"
 	"context"
 	"crypto/sha256"
@@ -59,7 +60,7 @@ func (e *coreError) Unwrap() error { return e.err }
 
 // CorePath deliberately never searches PATH or another application's bundle.
 func CorePath() (string, error) {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return "", err
 	}
@@ -351,7 +352,7 @@ func Start(ctx context.Context, profile string, s Store) error {
 		return err
 	}
 	_ = os.Remove(Socket(profile))
-	executable, err := os.Executable()
+	executable, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

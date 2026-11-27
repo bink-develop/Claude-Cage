@@ -2,6 +2,7 @@
 package workbench
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"context"
 	"encoding/json"
 	"errors"
@@ -308,7 +309,7 @@ func validateWorkspace(path, profile string) (string, error) {
 	if realHome, err := paths.Resolve(home); err == nil {
 		home = realHome
 	}
-	if executable, e := os.Executable(); e == nil {
+	if executable, e := exepath.Executable(); e == nil {
 		if real, e := paths.Resolve(executable); e == nil && cage.StorageContains(abs, real) {
 			return "", errors.New("不能共享正在运行的工作台程序所在目录。请将安装版 Cage 放在项目外，并重启控制服务后选择此项目。")
 		}

@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"bytes"
 	"context"
 	"crypto/sha256"
@@ -53,7 +54,7 @@ func binLink() (string, error) {
 
 // self is this executable, links resolved.
 func self() (string, error) {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return "", err
 	}

@@ -3,6 +3,7 @@
 package main
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	_ "embed"
 	"fmt"
 	"os"
@@ -18,7 +19,7 @@ import (
 var terminalPathScript []byte
 
 func installTerminalCommand() int {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return fail(err)
 	}

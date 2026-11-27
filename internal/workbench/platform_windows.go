@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"errors"
 	"os"
 	"path/filepath"
@@ -48,7 +49,7 @@ func detachedProcessAttributes(breakaway bool) *syscall.SysProcAttr {
 // permit CREATE_BREAKAWAY_FROM_JOB.
 func breakawayRefused(err error) bool { return errors.Is(err, windows.ERROR_ACCESS_DENIED) }
 func sshExecutable() string {
-	exe, _ := os.Executable()
+	exe, _ := exepath.Executable()
 	bundled := filepath.Join(filepath.Dir(exe), "runtime", "openssh", "ssh.exe")
 	if st, err := os.Stat(bundled); err == nil && st.Mode().IsRegular() {
 		return bundled

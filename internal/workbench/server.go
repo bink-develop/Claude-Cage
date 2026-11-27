@@ -1,6 +1,7 @@
 package workbench
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"context"
 	"crypto/rand"
 	"crypto/subtle"
@@ -224,7 +225,7 @@ func serve(configPath string, clientOnly bool, fullConfigPath string) (returned 
 	if err := store.ImportLegacy(filepath.Dir(configPath)); err != nil {
 		diagnostics.Log("warn", "diagnostics", "legacy log import failed: "+err.Error())
 	}
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

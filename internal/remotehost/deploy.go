@@ -1,6 +1,7 @@
 package remotehost
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"context"
 	"errors"
 	"io"
@@ -109,7 +110,7 @@ func cloudEntry(ctx context.Context, client *ssh.Client, p HostProfile, deploy b
 		if !deploy {
 			return nil, failure("deployment_required", "此主机尚未部署 Cage。部署将在 SSH 用户的目录中安装 Cage 和独立容器环境。")
 		}
-		binary, err := os.Executable()
+		binary, err := exepath.Executable()
 		if err != nil {
 			return nil, err
 		}

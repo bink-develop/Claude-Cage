@@ -4,6 +4,7 @@
 package main
 
 import (
+	"github.com/lima-vm/lima/v2/pkg/exepath"
 	"errors"
 	"fmt"
 	"os"
@@ -102,7 +103,7 @@ func processGlobalFlags(rootCmd *cobra.Command) error {
 
 func newApp() *cobra.Command {
 	templatesDir := "$PREFIX/share/lima/templates"
-	if exe, err := os.Executable(); err == nil {
+	if exe, err := exepath.Executable(); err == nil {
 		binDir := filepath.Dir(exe)
 		prefixDir := filepath.Dir(binDir)
 		templatesDir = filepath.Join(prefixDir, "share/lima/templates")

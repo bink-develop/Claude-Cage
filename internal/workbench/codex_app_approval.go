@@ -1,10 +1,10 @@
 package workbench
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"bytes"
 	"context"
 	"encoding/json"
-	"os"
 	"os/exec"
 	"path/filepath"
 	"regexp"
@@ -87,7 +87,7 @@ func confirmCodexApp(ctx context.Context, project string, r codexAppRequest) boo
 }
 
 func runCodexConfirmation(ctx context.Context, input []byte, args ...string) bool {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil || filepath.Base(filepath.Dir(exe)) != "Resources" {
 		return false
 	}

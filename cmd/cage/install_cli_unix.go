@@ -3,6 +3,7 @@
 package main
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"errors"
 	"fmt"
 	"os"
@@ -12,7 +13,7 @@ import (
 )
 
 func installTerminalCommand() int {
-	exe, err := os.Executable()
+	exe, err := exepath.Executable()
 	if err != nil {
 		return fail(err)
 	}

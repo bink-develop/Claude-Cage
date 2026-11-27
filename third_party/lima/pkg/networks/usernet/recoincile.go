@@ -4,6 +4,7 @@
 package usernet
 
 import (
+	"github.com/lima-vm/lima/v2/pkg/exepath"
 	"context"
 	"encoding/json"
 	"errors"
@@ -70,7 +71,7 @@ func Start(ctx context.Context, name string) error {
 		}
 
 		err = lockutil.WithDirLock(usernetDir, func() error {
-			self, err := os.Executable()
+			self, err := exepath.Executable()
 			if err != nil {
 				return err
 			}

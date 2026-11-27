@@ -4,6 +4,7 @@
 package instance
 
 import (
+	"github.com/lima-vm/lima/v2/pkg/exepath"
 	"bufio"
 	"bytes"
 	"context"
@@ -243,7 +244,7 @@ func StartWithPaths(ctx context.Context, inst *limatype.Instance, launchHostAgen
 	}
 
 	if limactl == "" {
-		limactl, err = os.Executable()
+		limactl, err = exepath.Executable()
 		if err != nil {
 			return err
 		}

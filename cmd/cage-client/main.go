@@ -4,6 +4,7 @@
 package main
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -175,7 +176,7 @@ func run(args []string) error {
 }
 
 func relay(config string) error {
-	executable, err := os.Executable()
+	executable, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

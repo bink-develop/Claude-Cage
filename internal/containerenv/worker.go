@@ -1,6 +1,7 @@
 package containerenv
 
 import (
+	"github.com/sylvinus/agent-vm/internal/exepath"
 	"bytes"
 	"context"
 	"crypto/rand"
@@ -149,7 +150,7 @@ func (r *Runtime) Start(ctx context.Context, configPath string, log io.Writer) e
 	if err := r.InstallAccess(ctx); err != nil {
 		return err
 	}
-	executable, err := os.Executable()
+	executable, err := exepath.Executable()
 	if err != nil {
 		return err
 	}

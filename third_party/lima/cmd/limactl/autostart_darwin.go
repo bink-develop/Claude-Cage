@@ -4,6 +4,7 @@
 package main
 
 import (
+	"github.com/lima-vm/lima/v2/pkg/exepath"
 	"context"
 	"errors"
 	"fmt"
@@ -120,7 +121,7 @@ func renderDaemonPlist(binary, instName, workDir, userName string, keepAlive boo
 }
 
 func daemonInstall(ctx context.Context, instName, workDir, userName string, keepAlive bool) error {
-	selfExe, err := os.Executable()
+	selfExe, err := exepath.Executable()
 	if err != nil {
 		return fmt.Errorf("could not determine limactl path: %w", err)
 	}
